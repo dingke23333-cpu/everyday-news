@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -95,6 +96,9 @@ async def test_dry_run_writes_preview_but_not_state(
     assert result.delivered is False
     assert output_path.exists()
     assert not state_path.exists()
+    metadata = json.loads(output_path.with_suffix(".meta.json").read_text(encoding="utf-8"))
+    assert metadata["delivered"] is False
+    assert metadata["itemCount"] == 1
 
 
 @pytest.mark.asyncio
@@ -126,6 +130,9 @@ async def test_live_run_updates_state_only_after_send(
     assert result.delivered is True
     assert len(sent) == 1
     assert len(load_state(state_path).entries) == 1
+    metadata = json.loads((tmp_path / "digest.meta.json").read_text(encoding="utf-8"))
+    assert metadata["delivered"] is True
+    assert metadata["date"] == "2026-10-02"
 
 
 @pytest.mark.asyncio
@@ -156,4 +163,6 @@ async def test_send_failure_does_not_write_state(
             summarizer=FakeSummarizer(),
         )
     assert not state_path.exists()
+    metadata = json.loads((tmp_path / "digest.meta.json").read_text(encoding="utf-8"))
+    assert metadata["delivered"] is False
 

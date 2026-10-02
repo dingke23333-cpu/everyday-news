@@ -59,7 +59,7 @@ python -m ai_digest validate-config --dry-run
 python -m ai_digest run --dry-run
 ```
 
-预览保存在 `artifacts/digest.html`。真实投递：
+预览保存在 `artifacts/digest.html`，旁边的 `digest.meta.json` 记录日期、摘要、条目数与邮件投递状态，供“知识递送”桌面应用导入。两者均原子写入；真实投递成功后更新投递标记。真实投递：
 
 ```powershell
 python -m ai_digest run
@@ -79,6 +79,8 @@ python -m ai_digest run
 3. 打开 **Actions → Daily AI Digest → Run workflow**，保留 `dry_run=true` 运行一次。
 4. 从该次运行的 Artifacts 下载 HTML 并检查内容。
 5. 再次手动运行并设置 `dry_run=false`，确认邮件送达。
+
+HTML 和元数据作为同一份 Actions 产物保留 90 天，供“知识递送”回补历史。桌面应用使用该仓库 Actions 只读 Token 下载，已下载内容持续本地保留。已过期的旧产物无法恢复。
 
 DeepSeek 的 API 地址和模型已经在工作流中设置为 `https://api.deepseek.com` 与 `deepseek-flash`，无需把这两项作为 Secrets。工作流每天按 `Asia/Shanghai` 的 08:00 触发，也支持手动运行。GitHub 的定时任务并不保证在整点精确启动，繁忙时可能延迟。
 

@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 
 from ai_digest.config import RuntimeSettings
 from ai_digest.dedupe import deduplicate_articles
+from ai_digest.delivery import write_delivery_artifacts
 from ai_digest.extractor import enrich_articles
 from ai_digest.fetcher import fetch_all_sources
 from ai_digest.mailer import build_message, send_message
@@ -131,8 +132,7 @@ async def run_pipeline(
     )
     html_body = render_html(digest, stats)
     text_body = render_text(digest, stats)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(html_body, encoding="utf-8")
+    write_delivery_artifacts(output_path, html_body, digest, delivered=False)
 
     if dry_run:
         return RunResult(digest=digest, stats=stats, output_path=output_path, delivered=False)
@@ -144,6 +144,7 @@ async def run_pipeline(
         settings=settings,
     )
     send_message(message, settings)
+    write_delivery_artifacts(output_path, html_body, digest, delivered=True)
     updated_state = build_updated_state(state, selected_articles, now=generated_at)
     save_state(state_path, updated_state)
     return RunResult(digest=digest, stats=stats, output_path=output_path, delivered=True)

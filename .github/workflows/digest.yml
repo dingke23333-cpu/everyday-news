@@ -78,6 +78,8 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ai-digest-${{ github.run_number }}
-          path: artifacts/digest.html
-          retention-days: 7
+          path: |
+            artifacts/digest.html
+            artifacts/digest.meta.json
+          retention-days: 90
 
