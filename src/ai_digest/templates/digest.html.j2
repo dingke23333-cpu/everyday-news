@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 开发者日报 · {{ digest.date_label }}</title>
+</head>
+<body style="margin:0;background:#f4f6f8;color:#17212b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',sans-serif;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">{{ digest.intro }}</div>
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f6f8;">
+    <tr><td align="center" style="padding:28px 12px;">
+      <table role="presentation" width="680" cellspacing="0" cellpadding="0" style="width:100%;max-width:680px;background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(23,33,43,.08);">
+        <tr><td style="padding:34px 38px;background:#111827;color:#ffffff;">
+          <div style="font-size:13px;letter-spacing:.12em;color:#93c5fd;">DAILY AI SIGNAL</div>
+          <h1 style="margin:8px 0 4px;font-size:30px;line-height:1.2;">AI 开发者日报</h1>
+          <div style="color:#d1d5db;font-size:14px;">{{ digest.date_label }}</div>
+        </td></tr>
+        <tr><td style="padding:28px 38px 12px;">
+          <p style="margin:0;color:#374151;font-size:16px;line-height:1.75;">{{ digest.intro }}</p>
+        </td></tr>
+        {% if not digest.items %}
+        <tr><td style="padding:28px 38px 40px;color:#6b7280;">今日暂无符合条件的新内容。</td></tr>
+        {% endif %}
+        {% for item in digest.items %}
+        <tr><td style="padding:22px 38px;border-top:1px solid #e5e7eb;">
+          <div style="margin-bottom:8px;font-size:12px;font-weight:700;color:#2563eb;">{{ item.category }}</div>
+          <h2 style="margin:0 0 14px;font-size:21px;line-height:1.45;color:#111827;">{{ loop.index }}. {{ item.chinese_title }}</h2>
+          <ul style="margin:0 0 14px;padding-left:21px;color:#374151;line-height:1.7;">
+            {% for point in item.summary_points %}<li style="margin:5px 0;">{{ point }}</li>{% endfor %}
+          </ul>
+          <div style="margin:14px 0;padding:12px 14px;background:#eff6ff;border-left:3px solid #3b82f6;color:#1e3a5f;line-height:1.65;">
+            <strong>为什么重要：</strong>{{ item.why_it_matters }}
+          </div>
+          <div style="font-size:13px;color:#6b7280;">
+            {{ item.source_name }} · {{ item.published_at.strftime('%Y-%m-%d %H:%M') }} ·
+            <a href="{{ item.source_url }}" style="color:#2563eb;text-decoration:none;">阅读原文</a>
+          </div>
+        </td></tr>
+        {% endfor %}
+        <tr><td style="padding:22px 38px;background:#f9fafb;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px;line-height:1.7;">
+          健康来源 {{ stats.healthy_sources }} · 抓取 {{ stats.fetched_articles }} · 去重后 {{ stats.unique_articles }} · 入选 {{ stats.selected_articles }}
+          {% if stats.failed_sources %}<br>失败来源：{{ stats.failed_sources | join('、') }}{% endif %}
+          <br>生成于 {{ digest.generated_at.strftime('%Y-%m-%d %H:%M %Z') }}
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
+

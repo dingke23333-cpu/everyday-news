@@ -1,0 +1,106 @@
+lookback_hours: 30
+max_candidates: 30
+digest_count: 8
+max_arxiv_items: 2
+max_article_chars: 10000
+min_healthy_sources: 3
+timezone: Asia/Shanghai
+
+# priority: 100 = first-party announcement, 90 = project release, 70 = research feed.
+sources:
+  - name: OpenAI News
+    url: https://openai.com/news/rss.xml
+    kind: official
+    priority: 100
+    max_items: 8
+
+  - name: Anthropic Python SDK Releases
+    url: https://github.com/anthropics/anthropic-sdk-python/releases.atom
+    kind: release
+    priority: 90
+    max_items: 5
+
+  - name: Google DeepMind
+    url: https://deepmind.google/blog/rss.xml
+    kind: official
+    priority: 100
+    max_items: 8
+
+  - name: Hugging Face Blog
+    url: https://huggingface.co/blog/feed.xml
+    kind: official
+    priority: 100
+    max_items: 8
+
+  - name: PyTorch Blog
+    url: https://pytorch.org/blog/feed/
+    kind: official
+    priority: 100
+    max_items: 8
+
+  - name: NVIDIA Developer Blog
+    url: https://developer.nvidia.com/blog/feed/
+    kind: official
+    priority: 95
+    max_items: 8
+
+  - name: GitHub Changelog
+    url: https://github.blog/changelog/feed/
+    kind: official
+    priority: 90
+    max_items: 8
+
+  - name: Transformers Releases
+    url: https://github.com/huggingface/transformers/releases.atom
+    kind: release
+    priority: 90
+    max_items: 5
+
+  - name: vLLM Releases
+    url: https://github.com/vllm-project/vllm/releases.atom
+    kind: release
+    priority: 90
+    max_items: 5
+
+  - name: LangChain Releases
+    url: https://github.com/langchain-ai/langchain/releases.atom
+    kind: release
+    priority: 85
+    max_items: 5
+
+  - name: LlamaIndex Releases
+    url: https://github.com/run-llama/llama_index/releases.atom
+    kind: release
+    priority: 85
+    max_items: 5
+
+  - name: Qwen Releases
+    url: https://github.com/QwenLM/Qwen3/releases.atom
+    kind: release
+    priority: 90
+    max_items: 5
+
+  - name: DeepSeek Releases
+    url: https://github.com/deepseek-ai/DeepSeek-V3/releases.atom
+    kind: release
+    priority: 90
+    max_items: 5
+
+  - name: arXiv cs.AI
+    url: https://export.arxiv.org/rss/cs.AI
+    kind: arxiv
+    priority: 70
+    max_items: 8
+
+  - name: arXiv cs.CL
+    url: https://export.arxiv.org/rss/cs.CL
+    kind: arxiv
+    priority: 70
+    max_items: 8
+
+  - name: arXiv cs.LG
+    url: https://export.arxiv.org/rss/cs.LG
+    kind: arxiv
+    priority: 70
+    max_items: 8
+

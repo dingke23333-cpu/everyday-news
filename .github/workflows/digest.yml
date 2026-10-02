@@ -1,0 +1,83 @@
+name: Daily AI Digest
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+      timezone: "Asia/Shanghai"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "只生成 HTML 预览，不发邮件"
+        required: true
+        type: boolean
+        default: true
+
+concurrency:
+  group: daily-ai-digest
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      DEEPSEEK_BASE_URL: https://api.deepseek.com
+      DEEPSEEK_MODEL: deepseek-flash
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT }}
+      SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      MAIL_FROM: ${{ secrets.MAIL_FROM }}
+      MAIL_TO: ${{ secrets.MAIL_TO }}
+      PYTHONUTF8: "1"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: python -m pip install .
+
+      - name: Restore 30-day deduplication state
+        shell: bash
+        run: |
+          mkdir -p state
+          git fetch origin digest-state:refs/remotes/origin/digest-state || true
+          if git show origin/digest-state:state/sent.json > "$RUNNER_TEMP/sent.json" 2>/dev/null; then
+            cp "$RUNNER_TEMP/sent.json" state/sent.json
+          fi
+
+      - name: Generate digest
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.dry_run }}" == "true" ]]; then
+            python -m ai_digest run --dry-run
+          else
+            python -m ai_digest run
+          fi
+
+      - name: Save deduplication state
+        if: ${{ success() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        shell: bash
+        run: bash scripts/push_state_branch.sh state/sent.json
+
+      - name: Upload HTML preview
+        if: ${{ success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-digest-${{ github.run_number }}
+          path: artifacts/digest.html
+          retention-days: 7
+
