@@ -24,7 +24,7 @@ if git show-ref --verify --quiet refs/remotes/origin/digest-state; then
 else
   git worktree add --detach "$STATE_WORKTREE" HEAD
   git -C "$STATE_WORKTREE" switch --orphan digest-state
-  git -C "$STATE_WORKTREE" rm -rf .
+  git -C "$STATE_WORKTREE" rm -rf --ignore-unmatch .
 fi
 
 mkdir -p "$STATE_WORKTREE/state"
