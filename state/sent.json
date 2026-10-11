@@ -210,6 +210,11 @@
       "url_hash": "24beabc691ccd09b06b9795cb98093d61a5d35a4e1562cb247367f7b73ad1d71",
       "title_hash": "65edf2554ff36434bbbc2ecb7e16376cc5d69fa78e61874802c880e0bfbf8021",
       "sent_at": "2026-10-10T12:23:14.427425+08:00"
+    },
+    {
+      "url_hash": "a91405951b83e93930a5e29c6e91563e09daf4a85acecc4b134b173cd7b0a327",
+      "title_hash": "b5f0a4935cf3f47733981f9ac637e424a0e4e7b763801588dc8fee9d680d2d24",
+      "sent_at": "2026-10-11T12:03:45.264349+08:00"
     }
   ]
 }
