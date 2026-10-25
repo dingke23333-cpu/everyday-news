@@ -575,6 +575,16 @@
       "url_hash": "7070b65bc1783e04cf991421cb2844f65b79905e40fcaa4b2728823e7141d336",
       "title_hash": "c4202b040e9bd6aa83867cb34dc3bcf457bde372090d99588e7f0a2233dbc171",
       "sent_at": "2026-10-24T11:20:02.151334+08:00"
+    },
+    {
+      "url_hash": "400d918642962961b8903f398dfc639bcab034fdf27cc3b7c6f748aa85aee515",
+      "title_hash": "7cafb6e944279fd52ae76f9b18cad80a081f21591daa331595a29d374cd48148",
+      "sent_at": "2026-10-25T11:15:55.935723+08:00"
+    },
+    {
+      "url_hash": "be16f6b6ea23bcb0464343a58ad98b0bd449ebc964b1a8d07d167c3e707d1526",
+      "title_hash": "39f2c1c957b307f2b27210a059f20e3b63fb52b67f88105965b72a6ac84a913a",
+      "sent_at": "2026-10-25T11:15:55.935723+08:00"
     }
   ]
 }
