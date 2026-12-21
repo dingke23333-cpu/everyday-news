@@ -2,41 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "url_hash": "fdf247289ced7fca8c814c4b994ab8c35811d112beec82b8b653672a59d421a8",
-      "title_hash": "c3944b94430c92623529af1df20c398aea2df4e7a55d78fb1b81acf3f69f2673",
-      "sent_at": "2026-11-20T13:45:50.339622+08:00"
-    },
-    {
-      "url_hash": "a165ab416a9d4037a704446e296e2c4b5c0d0e9aa51458e636c9fa63f5dfaa80",
-      "title_hash": "9ab35ba80b0ea947befbd274cffad69f9ea9b71871f4e70c3547bc0ae6af735d",
-      "sent_at": "2026-11-20T13:45:50.339622+08:00"
-    },
-    {
-      "url_hash": "2d01b6350c2d3fb2cb0f094ebea1e54ac0283d7c876b10c26b8f121dfc6b7796",
-      "title_hash": "a843886b5f14a1e3bfad501d86bb8687e974b7dfad25443f21456671ab3e6404",
-      "sent_at": "2026-11-20T13:45:50.339622+08:00"
-    },
-    {
-      "url_hash": "fa2689f1fbd1cba21c2863ae26201ce717337ba3870b79254bb29318b3230264",
-      "title_hash": "83c335ec0fefa43ca48b2d99bec44713f36170d1f62e9017883381e567814cae",
-      "sent_at": "2026-11-20T13:45:50.339622+08:00"
-    },
-    {
-      "url_hash": "28b59beabe4d5a664a7e9fe8f17d3c5270a78f75aec438952aefa075c0d1f4c4",
-      "title_hash": "5d30f220b4b4909ad57a97b61419f3d0c61b4711f683773d863c3a452f88e9c5",
-      "sent_at": "2026-11-20T13:45:50.339622+08:00"
-    },
-    {
-      "url_hash": "940e7b406941a5264c0d713386adc3e44b3f31325bb7109962bcc2fe8160d684",
-      "title_hash": "479f1b3d8a8a6c02adfda08759991086d338d1be8c635f53945a8f90a781c4e7",
-      "sent_at": "2026-11-20T13:45:50.339622+08:00"
-    },
-    {
-      "url_hash": "bb6997d42ef3f797d8ad9268514025b39d73e73a9e7b0f900d110589555c00d4",
-      "title_hash": "5dfc5909e5f0f3f54c58e346731177f4297733eb769136edf3b342d23521040e",
-      "sent_at": "2026-11-20T13:45:50.339622+08:00"
-    },
-    {
       "url_hash": "7ad44f990f0c53ef2e2a537716dcd0f4d19ea5c4fbcd3c1cf3877b1b8eae8965",
       "title_hash": "e8891ba574b6652b8526614112bf853490162d1b3270817f9568e747a57416ea",
       "sent_at": "2026-11-21T13:40:26.750316+08:00"
