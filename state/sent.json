@@ -745,6 +745,11 @@
       "url_hash": "1827059b47269dd105ce494d9afb81c796f816adf70a1e721de4f30d7f44f2c1",
       "title_hash": "12f9f86a0f51168d751cb33559a8f8549ed075642c1ca72e4afedb0b925cd07d",
       "sent_at": "2026-12-30T12:58:22.626676+08:00"
+    },
+    {
+      "url_hash": "8d6b8c10f4c7276ab36e0bc47fe5a9e17356ab959a60e452d6564b4ab0f4e42c",
+      "title_hash": "d866b3f6a3b5b367a365c810bf2c3f06d1605081d36d364d37959c59ec9c04f7",
+      "sent_at": "2026-12-31T13:01:34.446666+08:00"
     }
   ]
 }
